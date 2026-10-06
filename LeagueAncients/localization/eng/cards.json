@@ -4,7 +4,7 @@
   "LEAGUEANCIENTS-DIVINE_INTERVENTION.title": "Divine Intervention",
   "LEAGUEANCIENTS-DIVINE_INTERVENTION.description": "Gain {IntangiblePower:diff()} [gold]Intangible[/gold].\nAt the beginning of your next turn, deal {DivineInterventionPower:diff()} damage to ALL enemies.",
   "LEAGUEANCIENTS-GREATER_DIVINE_INTERVENTION.title": "Greater Divine Intervention",
-  "LEAGUEANCIENTS-GREATER_DIVINE_INTERVENTION.description": "ALL allies gain {IntangiblePower:diff()} [gold]Intangible[/gold].\nAt the beginning of your next turn, deal {DivineInterventionPower:diff()} damage to ALL enemies.",
+  "LEAGUEANCIENTS-GREATER_DIVINE_INTERVENTION.description": "ALL players gain {IntangiblePower:diff()} [gold]Intangible[/gold].\nAt the beginning of your next turn, deal {DivineInterventionPower:diff()} damage to ALL enemies.",
   
   "LEAGUEANCIENTS-SORAKAS_COMPASSION.title": "Soraka's Compassion",
   "LEAGUEANCIENTS-SORAKAS_COMPASSION.description": "Heal {HpVar:diff()} HP",
@@ -17,9 +17,9 @@
   
   
   "LEAGUEANCIENTS-BASTION.title": "Locket of the Iron Solari",
-  "LEAGUEANCIENTS-BASTION.description": "ALL allies gain {Block:diff()} [gold]Block[/gold].",
+  "LEAGUEANCIENTS-BASTION.description": "ALL players gain {Block:diff()} [gold]Block[/gold].",
   "LEAGUEANCIENTS-COSMIC_RADIANCE.title": "Cosmic Radiance",
-  "LEAGUEANCIENTS-COSMIC_RADIANCE.description": "Next turn ALL allies gain 1 [gold]Intangible[/gold].",
+  "LEAGUEANCIENTS-COSMIC_RADIANCE.description": "Next turn ALL players gain 1 [gold]Intangible[/gold].",
   "LEAGUEANCIENTS-BURDEN.title": "Burden",
   "LEAGUEANCIENTS-BURDEN.description": "Your allies gain {Intangible:diff()} [gold]Intangible[/gold].\nYou take {IsUpgraded:show:double|triple} attack damage this turn.",
   "LEAGUEANCIENTS-GEM.title": "Gem",

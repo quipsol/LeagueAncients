@@ -1,4 +1,5 @@
-﻿using LeagueAncients.Core.Content.Cards;
+﻿using BaseLib.Cards.Variables;
+using LeagueAncients.Core.Content.Cards;
 using LeagueAncients.Core.Models;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -10,6 +11,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Cards;
 
 namespace LeagueAncients.Core.Content.Relics;
 

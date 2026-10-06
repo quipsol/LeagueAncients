@@ -15,12 +15,12 @@ public static class GameHelper
     /// <returns><c>true</c> if a RunState is active</returns>
     public static bool TryGetRunState([NotNullWhen(true)]out IRunState? state)
     {
-        state = RunManager.Instance?.DebugOnlyGetState() ?? null;
+        state = RunManager.Instance.DebugOnlyGetState() ?? null;
         return state != null;
     }
 
     /// Returns the currently active IRunState object if it exists
-    public static IRunState? GetNullableRunState() => RunManager.Instance?.DebugOnlyGetState() ?? null;
+    public static IRunState? GetNullableRunState() => RunManager.Instance.DebugOnlyGetState() ?? null;
     /// Returns the currently active IRunState object if it exists, otherwise throw a NRE
     public static IRunState GetRunState() => GetNullableRunState() ?? throw new NullReferenceException();
 }

@@ -6,6 +6,7 @@ using LeagueAncients.Extensions;
 using LeagueAncients.Util;
 using MegaCrit.Sts2.Core.Events;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Runs;
 
 namespace LeagueAncients.Core.Content.Ancients;
 
@@ -48,6 +49,7 @@ public class Taric : LeagueAncientsAncientModel
     
     protected override IReadOnlyList<EventOption> GenerateInitialEventOptions()
     {
+        var a = RunManager.Instance.DebugOnlyGetState()?.Rng.Niche.NextInt(3) ?? 0;
         // Using the Niche rng here and not the event one, because the niche will be the same result for everyone.
         var nicheRng = Owner!.RunState.Rng.Niche;
         
@@ -55,7 +57,7 @@ public class Taric : LeagueAncientsAncientModel
         var pool2 = OptionPool2.ToList();
         if(playersValidForEndowment.Contains(Owner)) 
             pool2.Add(Endowment);
-        
+
         return 
         [
                     Rng.NextItem(OptionPool1)!,

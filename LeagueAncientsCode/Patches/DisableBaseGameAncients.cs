@@ -52,6 +52,9 @@ public static class DisableBaseGameAncients
     {
         if(RunConfigSnapshot.Active.DisableBaseGameAncients && !RunConfigSnapshot.Active.DisableLeagueAncients)
             ____rooms.Ancient = rng.NextItem(__instance.GetUnlockedAncients(unlockState).Except(ManualListOfBaseAncients).Concat(____sharedAncientSubset ?? []))!;
+        
+        // This version concats everything and then removes. Need to reread this entire patch to make decision
+            //____rooms.Ancient = rng.NextItem(__instance.GetUnlockedAncients(unlockState).Concat(____sharedAncientSubset ?? []).Except(ManualListOfBaseAncients))!;
     }
 }
 

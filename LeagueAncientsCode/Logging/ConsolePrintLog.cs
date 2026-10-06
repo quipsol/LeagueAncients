@@ -10,9 +10,8 @@ public class ConsolePrintLog : IPrintLog
     public string MessageIsEmptyInfoText => "String.Empty";
     
     [StackTraceHidden]
-    public void Print(LogLevel logLevel, LogTopic logTopic, string? context, string text, int skipFrames, [CallerFilePath] string callerFilePath = "", [CallerMemberName] string callerMemberName = "", [CallerLineNumber] int callerLineNumber = 0)
+    public void Print(LogLevel logLevel, LogTopic logTopic, string? context, string text, [CallerFilePath] string callerFilePath = "", [CallerMemberName] string callerMemberName = "", [CallerLineNumber] int callerLineNumber = 0)
     {
-        skipFrames++;
         var logLevelText = $"{logLevel.ToString().ToUpperInvariant()}";
         var callerName = $"[{Path.GetFileNameWithoutExtension(callerFilePath)}.{callerMemberName}]";
         var fullContextText = (context != null ? $"[{context}] " : "") + $"[{logTopic.ToString()}] {callerName}";

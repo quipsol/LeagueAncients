@@ -103,7 +103,7 @@ public class DesperateBargain : LeagueAncientsRelicModel
         var stringVar = (StringVar)DynamicVars[RELIC_TITLES];
         stringVar.StringValue = SerializableRelics.Count == 0 
                     ? string.Empty
-                    : string.Join('\n', SerializableRelics.Select(c => "- " + SaveUtil.RelicOrDeprecated(c.Id!).Title));
+                    : string.Join('\n', SerializableRelics.Select(c => "- " + SaveUtil.RelicOrDeprecated(c.Id!).Title.GetFormattedText()));
         InvokeDisplayAmountChanged();
     }
 
