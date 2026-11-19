@@ -14,7 +14,9 @@
   "LEAGUEANCIENTS-ACHIEVE_DIVINITY_KAYLE.description": "[gold]Upgrade[/gold] ALL your [red]Attack[/red]{IfUpgraded:show: and [blue]Power[/blue]|} cards.",
   "LEAGUEANCIENTS-ACHIEVE_DIVINITY_MORGANA.title": "Achieve Divinity",
   "LEAGUEANCIENTS-ACHIEVE_DIVINITY_MORGANA.description": "[gold]Upgrade[/gold] ALL your [green]Skill[/green]{IfUpgraded:show: and [blue]Power[/blue]|} cards.",
-  
+
+  "LEAGUEANCIENTS-MOONFALL.title": "Moonfall",
+  "LEAGUEANCIENTS-MOONFALL.description": "Deal {Damage:diff()} damage to ALL enemies. If [gold]Fatal[/gold] reduce this cards cost permanently by {Energy:energyIcons()}.",
   
   "LEAGUEANCIENTS-BASTION.title": "Locket of the Iron Solari",
   "LEAGUEANCIENTS-BASTION.description": "ALL players gain {Block:diff()} [gold]Block[/gold].",

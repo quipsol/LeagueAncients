@@ -22,7 +22,7 @@ namespace LeagueAncients.Core.Content.Relics;
 /// On combat start gain Vigor based on your Relic count
 /// </summary>
 [Pool(typeof(EventRelicPool))]
-public class SpearOfJustice : LeagueAncientsRelicModel
+public class JusticarsSpear : LeagueAncientsRelicModel
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
 

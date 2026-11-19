@@ -47,6 +47,7 @@ public static class DisableBaseGameAncients
     
     // This makes an extra Rng call and I dont like that
     [HarmonyPatch(typeof(ActModel), nameof(ActModel.GenerateRooms))]
+    [HarmonyPatch(new Type[] {typeof(Rng), typeof(UnlockState), typeof(bool), typeof(bool)})]
     [HarmonyPostfix]
     private static void RemoveBaseGameAncients(ActModel __instance, ref RoomSet ____rooms, List<AncientEventModel>? ____sharedAncientSubset, Rng rng, UnlockState unlockState)
     {

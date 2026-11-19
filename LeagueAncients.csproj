@@ -6,9 +6,6 @@
         <TargetFramework>net9.0</TargetFramework>
         <LangVersion>preview</LangVersion>
         <EnablePreviewFeatures>true</EnablePreviewFeatures>
-        <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-        <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
-        <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
         <ImplicitUsings>true</ImplicitUsings>
         <Nullable>enable</Nullable>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -22,40 +19,25 @@
 
 
     <ItemGroup>
-        <AdditionalFiles Include="LeagueAncients/localization/**/*.json"/> <!-- Used by analyzer -->
-        
+        <Compile Remove="LeagueAncients/**"/>
+        <Compile Condition="'$(Configuration)' != 'Debug'" Remove="editor/**"/>
         <EmbeddedResource Remove="LeagueAncients/**"/>
+        
         <None Include="LeagueAncients/**"/>
         <None Include="LeagueAncientsCode/**"/>
-        <None Include="build/**"/>
-        <Compile Remove="LeagueAncients/**"/>
-
         <None Include="LeagueAncients.json"/>
-        <None Include="local.props"/>
+        <None Include="build/**"/>
+        <None Include="project.godot"/>
+        <None Include="override.cfg"/>
         <None Include=".gitignore"/>
-        
-        <Compile Include="LeagueAncientsCode/**/*.cs"/>
-        
-        <Folder Include="LeagueAncientsCode\Core\Content\Relics\Zoe\" />
 
+        <!-- Used by analyzer -->
+        <AdditionalFiles Include="LeagueAncients/localization/**/*.json"/> 
+        
         <!-- Empty folders -->
+        <Folder Include="LeagueAncientsCode\Core\Content\Relics\Zoe\" />
         <Folder Include="LeagueAncients\images\events\" />
-
-       
-
-<!--        <GodotResourceFiles Include="LeagueAncients/**"/>-->
     </ItemGroup>
-    
-    <Target Name="CheckDependencyPaths">
-        <Error Text=" Slay the Spire 2 data not found at path '$(Sts2DataDir)'" Condition="'$(Sts2DataDir)' == '' or !Exists('$(Sts2DataDir)')" />
-    </Target>
-    
-    <Target Name="GodotImport" BeforeTargets="GodotPublish"
-            Condition="'$(GodotPath)' != '' and Exists('$(GodotPath)') and '$(SkipGodotImport)' != 'true'">
-        <Exec Command="&quot;$(GodotPath)&quot; --headless --audio-driver Dummy --path &quot;$(MSBuildProjectDirectory)&quot; --import --quit --extra-args --no-window"
-              EnvironmentVariables="IsInnerGodotExport=true;MSBUILDDISABLENODEREUSE=1;Configuration=$(Configuration)"
-              IgnoreExitCode="true"
-              IgnoreStandardErrorWarningFormat="true"/>
-    </Target>
-    <Import Project="addons/sentry/dotnet/Sentry.Godot.props" Condition="Exists('addons/sentry/dotnet/Sentry.Godot.props')" />
+
+   
 </Project>

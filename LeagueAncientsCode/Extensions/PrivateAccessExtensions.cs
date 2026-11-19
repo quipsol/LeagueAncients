@@ -7,7 +7,7 @@ namespace LeagueAncients.Extensions;
 /// </summary>
 public static class PrivateAccessExtensions
 {
-    extension<T>(T instance)
+    extension<T>(T instance) where T : class
     {
         /// <summary>
         /// Get an inaccessible property's value through Access Tools.

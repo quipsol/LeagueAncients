@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Map;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Rooms;
@@ -50,6 +51,7 @@ public class DesperateBargain : LeagueAncientsRelicModel
     protected override IEnumerable<DynamicVar> CanonicalVars => [new StringVar(RELIC_TITLES)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => SerializableRelicsToHoverTips();
 
+    public override bool IsUsedUp => SerializableRelics.Count == 0;
 
     public List<SerializableRelic> SerializableRelics
     {
@@ -81,13 +83,17 @@ public class DesperateBargain : LeagueAncientsRelicModel
     
     public override Task AfterRoomEntered(AbstractRoom room)
     {
-        if (room.RoomType is not RoomType.RestSite || SerializableRelics.Count == 0) return Task.CompletedTask;
+        // Removed check for room is RestSite. Because checking only for "is next room boss" is safer in a modding context.
+        if (IsUsedUp) return Task.CompletedTask;
         // TODO: Make sure im in the latest RestSite before boss
+        // This may crash if its not used up by the time you reached the very last row (aka, an Act with no bosses)
+        //var nextRowMapPoints = Owner.RunState.Map.GetPointsInRow(Owner.RunState.CurrentMapPoint!.coord.row + 1);
+        if (Owner.RunState.Map.BossMapPoint.coord.row != Owner.RunState.CurrentMapPoint!.coord.row + 1) 
+            return Task.CompletedTask;
         
         
         var relics = SerializableRelics.Select(sr => new RelicReward(FromSerializable(sr), Owner))
                     .Cast<Reward>().ToList();
-
         // If we await RewardsCmd here in async, the fade in for RestSites will indefinitely bock the screen and you softlock.
         // To prevent this, the RewardsCmd is initiated with the TaskHelper so the Room entering logic can continue and finish.
         TaskHelper.RunSafely(RewardsCmd.OfferCustom(Owner, relics));
@@ -108,7 +114,10 @@ public class DesperateBargain : LeagueAncientsRelicModel
     }
 
     private IEnumerable<IHoverTip> SerializableRelicsToHoverTips()
-        => SerializableRelics.SelectMany(sr => HoverTipFactory.FromRelic(FromSerializable(sr)));
+    {
+        UpdateRelicList(); // If we reload the save nothing ever updates the relic list StringVar again. So we update it on every show attempt.
+        return SerializableRelics.SelectMany(sr => HoverTipFactory.FromRelic(FromSerializable(sr)));
+    }
     
     public void SetRewardRelics(IEnumerable<RelicModel?> relics) 
         => SerializableRelics = relics.OfType<RelicModel>().Select(r => r.ToSerializable()).ToList();

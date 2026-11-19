@@ -2,7 +2,9 @@
   "LEAGUEANCIENTS-SHAREHOLDER.title": "Shareholder",
   "LEAGUEANCIENTS-SHAREHOLDER.description": "After being played, give this card to a random ally and reduce its cost by {Energy:energyIcons()} for the rest of combat.",
   "LEAGUEANCIENTS-SHAREHOLDER.extraCardText": "Shareholder",
-  
+  "LEAGUEANCIENTS-RUE.title": "Rue",
+  "LEAGUEANCIENTS-RUE.description": "This card costs [blue]0[/blue]. Whenever it is played, increase its cost this combat by [blue]1[/blue].",
+  "LEAGUEANCIENTS-RUE.extraCardText": "Rue",
   
   "LEAGUEANCIENTS-EMPTY_ENCHANTMENT.title": "",
   "LEAGUEANCIENTS-EMPTY_ENCHANTMENT.description": "",

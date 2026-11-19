@@ -1,38 +1,93 @@
 <Project>
+
+
+    <Target Name="CheckDependencyPaths">
+        <Error
+                Text=" Slay the Spire 2 data not found at path '$(Sts2DataDir)'"
+                Condition="'$(Sts2DataDir)' == '' or !Exists('$(Sts2DataDir)')"/>
+    </Target>
+
+        <Target Name="UpdateDependencyVersions" BeforeTargets="BeforeBuild" Condition="Exists('.godot/mono/temp/obj/project.assets.json')">
+            <PropertyGroup>
+                <ManifestPath>$(MSBuildProjectName).json</ManifestPath>
+            </PropertyGroup>
+
+            <PropertyGroup>
+                <NuGetData>$([System.IO.File]::ReadAllText(".godot/mono/temp/obj/project.assets.json"))</NuGetData>
+                <ActiveBaseLibVersion>$([System.Text.RegularExpressions.Regex]::Match($(NuGetData), '"Alchyr.Sts2.BaseLib\/([^"]*)').Result('$1'))</ActiveBaseLibVersion>
+                <OldContent>$([System.IO.File]::ReadAllText($(ManifestPath)))</OldContent>
+                <NewContent>$([System.Text.RegularExpressions.Regex]::Replace($(OldContent), '("id":\s*"BaseLib",\s*"min_version":\s*")[^"]*', '${1}$(ActiveBaseLibVersion)'))</NewContent>
+            </PropertyGroup>
+
+            <WriteLinesToFile
+                    Condition="'$(OldContent)' != '$(NewContent)'"
+                    File="$(ManifestPath)"
+                    Lines="$(NewContent)"
+                    Overwrite="true"
+                    Encoding="UTF-8"/>
+
+            <Message Condition="'$(OldContent)' != '$(NewContent)'"
+                     Text="Updated BaseLib dependency version in mod manifest json to version $(ActiveBaseLibVersion)"
+                     Importance="high"/>
+        </Target>
+
+    <!-- The editor-player loads only mods/_Always and mods/<ProjectName>Mods (pre-patch modot.native.separateprojectmods),
+         so this project's own mod goes to mods/<ProjectName>Mods/<ProjectName>/. -->
     <PropertyGroup>
-        <ModOutputFolder Condition="'$(ModOutputFolder)' == ''">$(MSBuildProjectName)</ModOutputFolder>
-        <ModAssetFolder Condition="'$(ModAssetFolder)' == ''">$(MSBuildProjectName)</ModAssetFolder>
+        <!-- The mod packer that Publish packs the .pck with (see mod_packers/ next to the MoDot .exe). -->
+        <ModPacker Condition="'$(ModPacker)' == ''">modot.default</ModPacker>
+        <ModotModFolder>$(ModotModsPath)$(MSBuildProjectName)Mods/$(MSBuildProjectName)/</ModotModFolder>
+        <!-- Where this configuration's .pck goes, the same folder as its .dll, .pdb and .json below: Debug to the Modot
+             mods folder, the other configurations to the game's mods folder. Empty for Debug without ModotModsPath. -->
+        <ModOutputFolder Condition="'$(Configuration)' == 'Debug' and '$(ModotModsPath)' != ''">$(ModotModFolder)</ModOutputFolder>
+        <ModOutputFolder Condition="'$(Configuration)' != 'Debug'">$(ModsPath)$(MSBuildProjectName)/</ModOutputFolder>
     </PropertyGroup>
 
-    <Target Name="CopyToModsFolderOnBuild" AfterTargets="PostBuildEvent"
-            Condition="Exists('$(MSBuildProjectName).json')">
-        <Message Text="Copying .dll and manifest to mods folder." Importance="high"/>
-        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModsPath)$(ModOutputFolder)/"/>
-        <Copy SourceFiles="$(MSBuildProjectName).json" DestinationFolder="$(ModsPath)$(ModOutputFolder)/"/>
-        <Copy SourceFiles="$(TargetDir)$(TargetName).pdb"
-              DestinationFolder="$(ModsPath)$(ModOutputFolder)/"
-              Condition="Exists('$(TargetDir)$(TargetName).pdb')"/>
+    <!-- Debug builds contain the editor-only code. Debug config goes to MoDot path, others go to Sts2 path -->
+    <Target Name="CopyToModotModsFolderOnBuild" AfterTargets="PostBuildEvent"
+            Condition="'$(Configuration)' == 'Debug' and '$(ModotModsPath)' != ''">
+        <Message Text="Copying .dll .pdb and .json to the Modot mods folder ($(ModotModFolder))." Importance="high"/>
+        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModotModFolder)"/>
+        <Copy SourceFiles="$(AssemblyName).json" DestinationFolder="$(ModotModFolder)"/>
+        <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(ModotModFolder)"/>
+    </Target>
+    <Target Name="CopyToSts2ModsFolderOnBuild" AfterTargets="PostBuildEvent"
+            Condition="'$(Configuration)' != 'Debug'">
+        <Message Text="Copying .dll .pdb and .json to mods folder." Importance="high"/>
+        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModsPath)$(MSBuildProjectName)/"/>
+        <Copy SourceFiles="$(AssemblyName).json" DestinationFolder="$(ModsPath)$(MSBuildProjectName)/"/>
+        <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(ModsPath)$(MSBuildProjectName)/"/>
     </Target>
 
-    <Target Name="GodotImport" BeforeTargets="GodotPublish"
-            Condition="'$(GodotPath)' != '' and Exists('$(GodotPath)') and '$(SkipGodotImport)' != 'true'">
-        <Exec Command="&quot;$(GodotPath)&quot; --headless --audio-driver Dummy --path &quot;$(MSBuildProjectDirectory)&quot; --import --quit --extra-args --no-window"
-              EnvironmentVariables="IsInnerGodotExport=true;MSBUILDDISABLENODEREUSE=1;Configuration=$(Configuration)"
-              IgnoreExitCode="true"
+    <Target Name="CopyQuickPck" AfterTargets="PackPck" Condition="Exists('$(PckPackerOutputPath)') And '$(PckPackerSkipped)' != 'true' And '$(ModOutputFolder)' != ''">
+        <Message Text="Copying quick .pck to the mods folder ($(ModOutputFolder))." Importance="high"/>
+        <Copy SourceFiles="$(PckPackerOutputPath)"
+              DestinationFolder="$(ModOutputFolder)"/>
+    </Target>
+
+    <Target Name="NeedModotForPublish" BeforeTargets="Publish">
+        <Error Text=" Modot path must be set up before publishing; Modot not found at path '$(ModotPath)'. Check Directory.Build.props file."
+               Condition="'$(ModotPath)' == '' or !Exists('$(ModotPath)')"/>
+        <Error Text=" Modot mods path must be set up before publishing the Debug configuration, whose .pck goes to the Modot mods folder; ModotModsPath is empty. Check Directory.Build.props file."
+               Condition="'$(ModOutputFolder)' == ''"/>
+    </Target>
+
+
+    <Target Name="ModotPublish" AfterTargets="Publish" Condition="'$(ModotPath)' != '' and Exists('$(ModotPath)') and '$(IsInnerGodotExport)' != 'true'">
+
+        <!-- Exec runs its command as a batch file, where every line is a command of its own, so the arguments are put
+            together here, one per line, and the command stays on one line. -->
+        <PropertyGroup>
+            <PackModArgs>--headless</PackModArgs>
+            <PackModArgs>$(PackModArgs) --audio-driver Dummy</PackModArgs>
+            <PackModArgs>$(PackModArgs) --path &quot;$(MSBuildProjectDirectory)&quot;</PackModArgs>
+            <PackModArgs>$(PackModArgs) --pack-mod &quot;$(ModPacker)&quot; &quot;$(ModOutputFolder)$(MSBuildProjectName).pck&quot;</PackModArgs>
+        </PropertyGroup>
+        <Message Text="Packing $(MSBuildProjectName) with the mod packer $(ModPacker) into $(ModOutputFolder)$(MSBuildProjectName).pck" Importance="high"/>
+        <Exec Command="&quot;$(ModotPath)&quot; $(PackModArgs)"
+              EnvironmentVariables="IsInnerGodotExport=true;MSBUILDDISABLENODEREUSE=1"
               IgnoreStandardErrorWarningFormat="true"/>
     </Target>
 
-    <Target Name="GodotPublish" AfterTargets="Publish"
-            Condition="Exists('$(MSBuildProjectName).json') and '$(GodotPath)' != '' and Exists('$(GodotPath)') and '$(IsInnerGodotExport)' != 'true'">
-        <Message Text="--- RUNNING CUSTOM MOD PACKER FOR: '$(ModAssetFolder)' ---" Importance="high"/>
-        <Exec Command="&quot;$(GodotPath)&quot; --headless --audio-driver Dummy --path &quot;$(MSBuildProjectDirectory)&quot; -s build/pack_mod.gd -- &quot;$(ModsPath)$(ModOutputFolder)\$(MSBuildProjectName).pck&quot; &quot;$(ModAssetFolder)&quot;"
-              EnvironmentVariables="IsInnerGodotExport=true;MSBUILDDISABLENODEREUSE=1;Configuration=$(Configuration)"
-              IgnoreExitCode="false"
-              IgnoreStandardErrorWarningFormat="true"/>
-    </Target>
 
-    <Target Name="GodotPublishSkipped" AfterTargets="Publish"
-            Condition="Exists('$(MSBuildProjectName).json') and ('$(GodotPath)' == '' or !Exists('$(GodotPath)'))">
-        <Message Text="Skipping Godot .pck export because GodotPath is not configured." Importance="high"/>
-    </Target>
 </Project>

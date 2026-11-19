@@ -17,7 +17,7 @@ namespace LeagueAncients.Core.Content.Relics;
 /// If you break Block, apply Debuffs to the target.
 /// </summary>
 [Pool(typeof(EventRelicPool))]
-public class FlailOfJustice : LeagueAncientsRelicModel
+public class JusticarsFlail : LeagueAncientsRelicModel
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
 

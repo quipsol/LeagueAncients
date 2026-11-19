@@ -14,7 +14,7 @@ namespace LeagueAncients.Core.Content.Relics;
 
 
 /// <summary>
-/// Gain the other two Ancient offers. Obtain the curse Soul Shackles
+/// Gain the other two Ancient offers. Obtain the curse <see cref="SoulShackles"/>
 /// </summary>
 [Pool(typeof(EventRelicPool))]
 public class SoulShacklesRelic : LeagueAncientsRelicModel

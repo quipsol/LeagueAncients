@@ -39,10 +39,15 @@ public class Morgana : LeagueAncientsAncientModel
     
     private IEnumerable<EventOption> OptionPool1 => [
                 RelicOption<EssenceOfAnAngelMorgana>(),
-                RelicOption<Nadir>()
+                RelicOption<Nadir>(),
+                RelicOption<Reservoir>(),
+                RelicOption<LuckyClover>(),
     ];
     private IEnumerable<EventOption> OptionPool2 => [
                 RelicOption<BlackShield>(),
+                RelicOption<Bauble>(),
+                RelicOption<ChainRing>(),
+                RelicOption<ForbiddenFruit>(),
     ];
     private IEnumerable<EventOption> OptionPool3 => [
                 RelicOption<SoulShacklesRelic>(),

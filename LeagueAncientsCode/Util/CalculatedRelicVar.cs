@@ -72,9 +72,9 @@ public class CalculatedRelicVar(string name) : DynamicVar(name, 0M)
   /// </summary>
   protected virtual DynamicVar GetExtraVar() => ((RelicModel)_owner!).DynamicVars[$"{Name}Extra"];
   
-  
-  /// <inheritdoc/>
-  protected override decimal GetBaseValueForIConvertible() => Calculate();
+  // removed from sts2.dll???
+  // /// <inheritdoc/>
+  // protected override decimal GetBaseValueForIConvertible() => Calculate();
 
   /// <inheritdoc/>
   public override string ToString() => Calculate().ToString(CultureInfo.InvariantCulture);

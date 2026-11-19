@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.Models.CardPools;
 
 namespace LeagueAncients.Core.Content.Cards;
 
-
+/// When drawn lose Energy. Unplayable. Eternal.
 [Pool(typeof(CurseCardPool))]
 public class SoulShackles() : LeagueAncientsCardModel(-1, CardType.Curse, CardRarity.Ancient, TargetType.Self)
 {

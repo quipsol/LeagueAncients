@@ -4,33 +4,29 @@ using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
-using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.RelicPools;
 using MegaCrit.Sts2.Core.Rooms;
 
 namespace LeagueAncients.Core.Content.Relics;
 
-/// <summary>
-/// If you only played Attacks last turn, gain 1 extra Energy.
-/// </summary>
+/// If you only played Skills last turn, gain extra Energy.
 [Pool(typeof(EventRelicPool))]
-public class RingOfCarnage : LeagueAncientsRelicModel
+public class ChainRing : LeagueAncientsRelicModel
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
 
     private bool _extraEnergy = false;
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(2)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.ForEnergy(this)];
 
     public override Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
     {
-        if (cardPlay.Card.Owner != Owner || cardPlay.Card.Type == CardType.Attack)
+        if (cardPlay.Card.Owner != Owner || cardPlay.Card.Type == CardType.Skill)
             return Task.CompletedTask;
         _extraEnergy = false;
         return Task.CompletedTask;

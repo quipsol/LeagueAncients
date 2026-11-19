@@ -37,15 +37,15 @@ public class Kayle : LeagueAncientsAncientModel
 				RelicOption<DivineIdol>(),
 	];
 	private IEnumerable<EventOption> OptionPool2 => [
-				RelicOption<RingOfCarnage>(),
+				RelicOption<BloodiedRing>(),
 				RelicOption<EssenceOfAnAngelKayle>(),
 				RelicOption<GuidingLight>(),
 				RelicOption<Zenith>()
 	];
 	private IEnumerable<EventOption> OptionPool3 => [
-				RelicOption<SpearOfJustice>(),
-				RelicOption<SwordOfJustice>(),
-				RelicOption<FlailOfJustice>(),
+				RelicOption<JusticarsSpear>(),
+				RelicOption<JusticarsSword>(),
+				RelicOption<JusticarsFlail>(),
 	];
 	
 	protected override IReadOnlyList<EventOption> GenerateInitialEventOptions()

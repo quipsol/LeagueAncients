@@ -5,6 +5,6 @@ using MegaCrit.Sts2.Core.Models.Powers;
 namespace LeagueAncients.Core.Content.Powers;
 
 
-public class SwordOfJusticeStrengthPower : CustomTemporaryPowerModelWrapper<SwordOfJustice, StrengthPower>
+public class SwordOfJusticeStrengthPower : CustomTemporaryPowerModelWrapper<JusticarsSword, StrengthPower>
 {
 }

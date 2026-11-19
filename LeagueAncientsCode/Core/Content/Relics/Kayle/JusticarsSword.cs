@@ -16,7 +16,7 @@ namespace LeagueAncients.Core.Content.Relics;
 /// After you play an attack, gain temporary Strength
 /// </summary>
 [Pool(typeof(EventRelicPool))]
-public class SwordOfJustice : LeagueAncientsRelicModel
+public class JusticarsSword : LeagueAncientsRelicModel
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
 

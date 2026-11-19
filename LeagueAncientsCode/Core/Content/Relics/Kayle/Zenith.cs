@@ -46,7 +46,7 @@ public class Zenith : LeagueAncientsRelicModel
 
     public override async Task AfterCurrentHpChanged(Creature creature, decimal delta)
     {
-        ((StringVar)DynamicVars[THRESHOLD_CALC]).StringValue = $"{ThresholdCalculated}";
+        //((StringVar)DynamicVars[THRESHOLD_CALC]).StringValue = $"{ThresholdCalculated}";
         if (!CombatManager.Instance.IsInProgress) return;
         var withinThreshold = WithinThreshold;
         if (withinThreshold && !_active)
