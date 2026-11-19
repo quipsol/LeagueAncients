@@ -35,9 +35,10 @@ internal static class LobbyConfigMessageBridge
     /// </summary>
     private static INetGameService? _lobbyNetService;
 
+    
     // Patching the 4-argument constructor covers both overloads
     [HarmonyPatch(typeof(StartRunLobby), MethodType.Constructor,
-                typeof(GameMode), typeof(INetGameService), typeof(IStartRunLobbyListener), typeof(int))]
+                typeof(GameMode), typeof(bool), typeof(INetGameService), typeof(IStartRunLobbyListener), typeof(int))]
     [HarmonyPostfix]
     private static void RegisterOnLobbyOpened(StartRunLobby __instance)
     {
