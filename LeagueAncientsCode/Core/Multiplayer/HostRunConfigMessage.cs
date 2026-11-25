@@ -1,8 +1,8 @@
 using BaseLib.Abstracts;
-using LeagueAncients.Core.Multiplayer.Patches;
+using LeagueAncients.Core.Models.Multiplayer.Patches;
 using MegaCrit.Sts2.Core.Multiplayer.Serialization;
 
-namespace LeagueAncients.Core.Multiplayer;
+namespace LeagueAncients.Core.Models.Multiplayer;
 
 /// <summary>
 /// Carries the host's <see cref="RunConfigSnapshot"/> to every client, sent from

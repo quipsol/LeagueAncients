@@ -4,7 +4,7 @@ using LeagueAncients.Logging;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves;
 
-namespace LeagueAncients.Core.Multiplayer;
+namespace LeagueAncients.Core.Models.Multiplayer;
 
 
 // TODO: Might merge this into class RunConfigSnapshot

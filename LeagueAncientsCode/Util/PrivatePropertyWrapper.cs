@@ -1,6 +1,6 @@
 ﻿using System.Reflection;
 using HarmonyLib;
-using LeagueAncients.Extensions;
+using LeagueAncients.Core.Extensions;
 
 namespace LeagueAncients.Util;
 
@@ -11,8 +11,8 @@ namespace LeagueAncients.Util;
 
 // Caches to minimize AccessTools usage. Exclusive access to this file.
 // Not inside the structs because typed structs would create a new Dictionary for every <TParent, T> pairing which is terrible.
-// Even though we don't really care about the "T" as it is exclusively used for casting the return value,
-// it is part of the generic structure and would result multiple dictionaries even when accessing the same parent class.
+// Even though we don't really care about the "T" as it is exclusively used for casting the return value, it is
+// part of the generic structure and would result multiple dictionaries even when accessing the same parent class.
 file static class Caches
 {
     internal static readonly Dictionary<(Type Type, string Name), PropertyInfo> PropertyCache = new();

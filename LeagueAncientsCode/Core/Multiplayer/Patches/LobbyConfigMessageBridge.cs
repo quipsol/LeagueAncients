@@ -5,7 +5,7 @@ using MegaCrit.Sts2.Core.Multiplayer.Game;
 using MegaCrit.Sts2.Core.Multiplayer.Game.Lobby;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace LeagueAncients.Core.Multiplayer.Patches;
+namespace LeagueAncients.Core.Models.Multiplayer.Patches;
 
 /// <summary>
 /// <para>

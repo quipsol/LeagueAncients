@@ -1,6 +1,6 @@
 ﻿using BaseLib.Abstracts;
 using BaseLib.Utils;
-using LeagueAncients.Extensions;
+using LeagueAncients.Core.Extensions;
 using MegaCrit.Sts2.Core.Entities.Potions;
 using MegaCrit.Sts2.Core.Models.PotionPools;
 
@@ -11,7 +11,6 @@ public abstract class LeagueAncientsPotionModel : CustomPotionModel
 {
     public override PotionRarity Rarity => PotionRarity.Ancient;
 }
-
 
 /*
 Potion drop chance

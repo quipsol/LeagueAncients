@@ -35,7 +35,7 @@
         <AdditionalFiles Include="LeagueAncients/localization/**/*.json"/> 
         
         <!-- Empty folders -->
-        <Folder Include="LeagueAncientsCode\Core\Content\Relics\Zoe\" />
+        <Folder Include="LeagueAncientsCode\Core\Models\Relics\Zoe\" />
         <Folder Include="LeagueAncients\images\events\" />
     </ItemGroup>
 

@@ -3,7 +3,7 @@ using BaseLib.Config;
 using BaseLib.Patches.Saves;
 using Godot;
 using HarmonyLib;
-using LeagueAncients.Core.Multiplayer;
+using LeagueAncients.Core.Models.Multiplayer;
 using LeagueAncients.Logging;
 using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Saves.Runs;

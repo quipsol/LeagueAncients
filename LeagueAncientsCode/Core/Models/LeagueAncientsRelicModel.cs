@@ -1,11 +1,10 @@
 ﻿using BaseLib.Abstracts;
 using BaseLib.Extensions;
 using BaseLib.Utils;
-using LeagueAncients.Extensions;
+using LeagueAncients.Core.Extensions;
 using MegaCrit.Sts2.Core.Models.RelicPools;
 
 namespace LeagueAncients.Core.Models;
-
 
 [Pool(typeof(EventRelicPool))]
 public abstract class LeagueAncientsRelicModel : CustomRelicModel

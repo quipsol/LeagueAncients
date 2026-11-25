@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.Multiplayer.Game;
 using MegaCrit.Sts2.Core.Multiplayer.Game.Lobby;
 using MegaCrit.Sts2.Core.Runs;
 
-namespace LeagueAncients.Core.Multiplayer.Patches;
+namespace LeagueAncients.Core.Models.Multiplayer.Patches;
 
 /// <summary>
 /// Sync the configs of all Clients by broadcasting the Hosts config and storing it as the run-specific-config by everyone else<br/>

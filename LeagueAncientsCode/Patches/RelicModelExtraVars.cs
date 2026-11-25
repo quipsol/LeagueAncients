@@ -1,4 +1,5 @@
 ﻿using HarmonyLib;
+using LeagueAncients.Core.Localization.DynamicVars;
 using LeagueAncients.Util;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Localization;

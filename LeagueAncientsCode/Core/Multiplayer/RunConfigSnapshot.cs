@@ -1,7 +1,7 @@
 using LeagueAncients.Logging;
 using MegaCrit.Sts2.Core.Multiplayer.Serialization;
 
-namespace LeagueAncients.Core.Multiplayer;
+namespace LeagueAncients.Core.Models.Multiplayer;
 
 /// <summary>
 /// Where <see cref="RunConfigSnapshot.Active"/> came from.<br/>

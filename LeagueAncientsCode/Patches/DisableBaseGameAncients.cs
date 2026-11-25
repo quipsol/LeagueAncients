@@ -1,6 +1,6 @@
 ﻿using System.Reflection;
 using HarmonyLib;
-using LeagueAncients.Core.Multiplayer;
+using LeagueAncients.Core.Models.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Events;
 using MegaCrit.Sts2.Core.Random;
