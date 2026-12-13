@@ -1,8 +1,10 @@
-﻿using System.Reflection.Emit;
+﻿using System.Reflection;
+using System.Reflection.Emit;
 using HarmonyLib;
 using LeagueAncients.Core.Extensions;
-using LeagueAncients.Core.Models;
+using LeagueAncients.HarmonyHelper;
 using LeagueAncients.Logging;
+using LeagueAncients.ReflectionHelper;
 using LeagueAncients.Util;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;
@@ -31,19 +33,24 @@ public class BottledMoonlight : LeagueAncientsRelicModel
             ModLog.Info("Max Potion Slot count is 1 (or worse, zero!). Refused removal. (Currently going to 0 creates an 'Index was out of range' exception somewhere)", LogTopic.GameState);
     }
 
-    public float GetMultiplier()
-    {
-        return (float)DynamicVars[POTION_CHANCE_MULTIPLIER].BaseValue;
-    }
+    private float GetMultiplier() => (float)DynamicVars[POTION_CHANCE_MULTIPLIER].BaseValue;
+    
 
     [HarmonyPatch]
     private static class PotionHolderUiFix
     {
+        private const string HOLDERS_FIELD = "_holders";
+        
+        [HarmonyPrepare]
+        private static bool Prepare(MethodBase? original) => PatchPreparation.TryPrepare(original, typeof(PotionHolderUiFix), 
+                    () => PrivateFieldWrapper<NPotionContainer, List<NPotionHolder>>.Validate(HOLDERS_FIELD));
+        
+        
         [HarmonyPatch(typeof(NPotionContainer), "GrowPotionHolders")]
         [HarmonyPrefix]
         private static void RemovePotionsIfNecessary(NPotionContainer __instance, int newMaxPotionSlots)
         {
-            var holders = __instance.PrivateFieldWrapper<NPotionContainer, List<NPotionHolder>>("_holders").Value;
+            var holders = __instance.PrivateFieldWrapper<NPotionContainer, List<NPotionHolder>>(HOLDERS_FIELD).Value;
             if (holders is null || holders.Count == 0 || newMaxPotionSlots >= holders.Count) return;
             var lastHolder = holders.Last();
             holders.Remove(lastHolder);

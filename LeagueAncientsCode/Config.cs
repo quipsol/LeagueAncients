@@ -1,5 +1,4 @@
 ﻿using BaseLib.Config;
-using LeagueAncients.Core.Multiplayer;
 
 namespace LeagueAncients;
 

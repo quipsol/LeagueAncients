@@ -2,7 +2,7 @@
 using HarmonyLib;
 using LeagueAncients.Core.Extensions;
 
-namespace LeagueAncients.Util;
+namespace LeagueAncients.ReflectionHelper;
 
 
 // Based on Pikcube's versions:
@@ -28,12 +28,29 @@ file static class Caches
 /// <typeparam name="T">The type of the property.</typeparam>
 public  readonly struct  PrivatePropertyWrapper<TParent, T>(TParent parent, string name) where TParent : class
 {
-    
-    private readonly PropertyInfo _propertyInfo = Caches.PropertyCache.GetOrCreate(
-                (Type: typeof(TParent), Name: name), 
-                key => AccessTools.DeclaredProperty(key.Type, key.Name) 
-                       ?? throw new MissingMemberException(key.Type.FullName, key.Name));
 
+    private readonly PropertyInfo _propertyInfo = Resolve(name);
+                
+    private static PropertyInfo Resolve(string name) =>
+                Caches.PropertyCache.GetOrCreate(
+                            (Type: typeof(TParent), Name: name), 
+                            key => AccessTools.DeclaredProperty(key.Type, key.Name) 
+                                   ?? throw new MissingMemberException(key.Type.FullName, key.Name));
+
+    
+    /// Resolves and caches the property, and checks that its type is compatible with <typeparamref name="T"/>.
+    public static void Validate(string name, bool mustHaveGetter = false, bool mustHaveSetter = false)
+    {
+        var pi = Resolve(name);
+        if (!typeof(T).IsAssignableFrom(pi.PropertyType))
+            throw new InvalidCastException($"{typeof(TParent).FullName}.{name} is {pi.PropertyType}, expected {typeof(T)}");
+        if (mustHaveGetter && pi.GetMethod is null)
+            throw new MissingMethodException(typeof(TParent).FullName, $"get_{name}");
+
+        if (mustHaveSetter && pi.SetMethod is null)
+            throw new MissingMethodException(typeof(TParent).FullName, $"set_{name}");
+    }
+    
     /// <summary>The property's value.</summary>
     public T? Value
     {
@@ -51,11 +68,22 @@ public  readonly struct  PrivatePropertyWrapper<TParent, T>(TParent parent, stri
 /// <typeparam name="T">The type of the field.</typeparam>
 public readonly struct PrivateFieldWrapper<TParent, T>(TParent? parent, string name) where TParent : class
 {
-    private readonly FieldInfo _fieldInfo  = Caches.FieldCache.GetOrCreate(
-                (Type: typeof(TParent), Name: name), 
-                key => AccessTools.DeclaredField(key.Type, key.Name) 
-                       ?? throw new MissingMemberException(key.Type.FullName, key.Name));
+    private readonly FieldInfo _fieldInfo = Resolve(name);
+                
+    private static FieldInfo Resolve(string name) => 
+                Caches.FieldCache.GetOrCreate(
+                            (Type: typeof(TParent), Name: name), 
+                            key => AccessTools.DeclaredField(key.Type, key.Name) 
+                                   ?? throw new MissingMemberException(key.Type.FullName, key.Name));
 
+    /// Resolves and caches the field, and checks that its type is compatible with <typeparamref name="T"/>.
+    public static void Validate(string name)
+    {
+        var fi = Resolve(name);
+        if (!typeof(T).IsAssignableFrom(fi.FieldType))
+            throw new InvalidCastException($"{typeof(TParent).FullName}.{name} is {fi.FieldType}, expected {typeof(T)}");
+    }
+    
     /// <summary>The field's value.</summary>
     public T? Value
     {

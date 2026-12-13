@@ -12,5 +12,6 @@ public enum LogTopic
     Network = 1 << 5,
     Model = 1 << 6,
     Logic = 1 << 7,
+    Initialization = 1 << 8,
     All = ~0
 }

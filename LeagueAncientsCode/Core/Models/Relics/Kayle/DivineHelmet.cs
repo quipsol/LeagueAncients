@@ -20,11 +20,10 @@ public class DivineHelmet : LeagueAncientsRelicModel
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new("DamageCap", 8)];
 
-    public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
     {
         return CombatManager.Instance.IsInProgress && target == Owner.Creature ? Math.Min(DynamicVars["DamageCap"].BaseValue, amount) : amount;
     }
-
     public override Task AfterModifyingHpLostAfterOsty()
     {
         Flash();
