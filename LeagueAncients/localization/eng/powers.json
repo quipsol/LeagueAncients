@@ -23,6 +23,10 @@
   "LEAGUEANCIENTS-PALE_CASCADE_POWER.title": "Pale Cascade",
   "LEAGUEANCIENTS-PALE_CASCADE_POWER.description": "Gain Block at the start of your next turn.",
   "LEAGUEANCIENTS-PALE_CASCADE_POWER.smartDescription": "At the start of your turn, gain {Amount} [gold]Block[/gold].",
+  "LEAGUEANCIENTS-MOONLIGHT.title": "Moonlight",
+  "LEAGUEANCIENTS-MOONLIGHT.description": "Mark the target with the power of the Moon.",
+  "LEAGUEANCIENTS-MOONLIGHT.smartDescription": "This enemy is marked by hte powers of the Moon.",
+  
   
   "LEAGUEANCIENTS-TEST_POWER.title": "Test Power",
   "LEAGUEANCIENTS-TEST_POWER.description": "TEST",

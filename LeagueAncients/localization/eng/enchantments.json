@@ -5,6 +5,13 @@
   "LEAGUEANCIENTS-RUE.title": "Rue",
   "LEAGUEANCIENTS-RUE.description": "This card costs [blue]0[/blue]. Whenever it is played, increase its cost this combat by [blue]1[/blue].",
   "LEAGUEANCIENTS-RUE.extraCardText": "Rue",
+
+  "LEAGUEANCIENTS-LUNA.title": "Luna",
+  "LEAGUEANCIENTS-LUNA.description": "Reduces the cost of the card by [blue]{Energy}[/blue]. When it's shuffled into your draw pile, place it at the bottom.",
+  "LEAGUEANCIENTS-LUNA.extraCardText": "Luna",
+  "LEAGUEANCIENTS-SOL.title": "Sol",
+  "LEAGUEANCIENTS-SOL.description": "Increases the cost of the card by [blue]{Energy}[/blue]. It gains Replay [blue]{Replay}[/blue]",
+  "LEAGUEANCIENTS-SOL.extraCardText": "Sol",
   
   "LEAGUEANCIENTS-EMPTY_ENCHANTMENT.title": "",
   "LEAGUEANCIENTS-EMPTY_ENCHANTMENT.description": "",

@@ -15,7 +15,18 @@ using MegaCrit.Sts2.Core.Nodes.Potions;
 using MegaCrit.Sts2.Core.Odds;
 
 namespace LeagueAncients.Core.Models.Relics;
-
+// TODO: Didn't lose potion slot
+/*
+ [ERROR] System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection. (Parameter 'index')
+   at System.Collections.Generic.List`1.set_Item(Int32 index, T value)
+   at MegaCrit.Sts2.Core.Entities.Players.Player.SetMaxPotionCountInternal(Int32 newMaxPotionCount)
+   at MegaCrit.Sts2.Core.Entities.Players.Player.SubtractFromMaxPotionCount(Int32 maxPotionCountDecrease)
+   at MegaCrit.Sts2.Core.Commands.PlayerCmd.LoseMaxPotionCount(Int32 amount, Player player)
+   at LeagueAncients.Core.Models.Relics.BottledMoonlight.AfterObtained() in .\\LeagueAncientsCode\Core\Models\Relics\Diana\BottledMoonlight.cs:line 31
+   at MegaCrit.Sts2.Core.Commands.RelicCmd.Obtain(RelicModel relic, Player player, Int32 index)
+   at MegaCrit.Sts2.Core.Models.AncientEventModel.<>c__DisplayClass66_0.<<RelicOption>g__OnChosen|0>d.MoveNext()
+--- End of stack trace from previous location ---
+ */
 public class BottledMoonlight : LeagueAncientsRelicModel
 {
     private const string LOSE_POTION_AMOUNT = "LosePotionAmount";
@@ -28,7 +39,14 @@ public class BottledMoonlight : LeagueAncientsRelicModel
     public override async Task AfterObtained()
     {
         if (Owner.MaxPotionCount > 1)
+        {
+            // -- MegaCrit.Sts2.Core.Entities.Players.SetMaxPotionCountInternal(int) --
+            // When reducing capacity, "List.IndexOf(null)" returns -1 if every slot is full, and that passes
+            // the "num2 < newMaxPotionCount" check, so _potionSlots[-1] throws ArgumentOutOfRangeException.
+            if (Owner.Potions.Count() == Owner.MaxPotionCount)
+                await PotionCmd.Discard(Owner.Potions.Last());
             await PlayerCmd.LoseMaxPotionCount(DynamicVars[LOSE_POTION_AMOUNT].IntValue, Owner);
+        }
         else
             ModLog.Info("Max Potion Slot count is 1 (or worse, zero!). Refused removal. (Currently going to 0 creates an 'Index was out of range' exception somewhere)", LogTopic.GameState);
     }

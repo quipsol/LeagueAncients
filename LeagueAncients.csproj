@@ -27,6 +27,7 @@
         <None Include="LeagueAncientsCode/**"/>
         <None Include="LeagueAncients.json"/>
         <None Include="build/**"/>
+        <None Include="Directory.Build.props"/>
         <None Include="project.godot"/>
         <None Include="override.cfg"/>
         <None Include=".gitignore"/>

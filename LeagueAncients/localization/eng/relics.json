@@ -127,6 +127,10 @@
   "LEAGUEANCIENTS-LUNARI_AMULET.title": "Lunari Amulet",
   "LEAGUEANCIENTS-LUNARI_AMULET.description": "",
   "LEAGUEANCIENTS-LUNARI_AMULET.flavor": "",
+  "LEAGUEANCIENTS-RED_MOON.title": "Red Moon",
+  "LEAGUEANCIENTS-RED_MOON.description": "Upon pickup, [gold]Transform[/gold] all your [gold]Strike[/gold] into [gold]Crescent Strike[/gold] and add [blue]]{Cards}[/blue] [gold]Lunar Rush[/gold] to your [gold]Deck[/gold].",
+  "LEAGUEANCIENTS-RED_MOON.flavor": "",
+  
   
   "LEAGUEANCIENTS-SISTER_OF_THE_MOON.title": "Sister of the Moon",
   "LEAGUEANCIENTS-SISTER_OF_THE_MOON.description": "Gain {Energy:energyIcons()} at the start of your odd turns.",

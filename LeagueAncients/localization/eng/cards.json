@@ -17,6 +17,11 @@
 
   "LEAGUEANCIENTS-MOONFALL.title": "Moonfall",
   "LEAGUEANCIENTS-MOONFALL.description": "Deal {Damage:diff()} damage to ALL enemies. If [gold]Fatal[/gold] reduce this cards cost permanently by {Energy:energyIcons()}.",
+  "LEAGUEANCIENTS-CRESCENT_STRIKE.title": "Crescent Strike",
+  "LEAGUEANCIENTS-CRESCENT_STRIKE.description": "Deal {Damage:diff()} damage and mark the enemy with [gold]Moonlight[/gold].",
+  "LEAGUEANCIENTS-LUNAR_RUSH.title": "Lunar Rush",
+  "LEAGUEANCIENTS-LUNAR_RUSH.description": "Deal {Damage:diff()} damage.\nIf the enemy is marked with [gold]Moonlight[/gold], remove [gold]Moonlight[/gold] and return this into your [gold]Hand[/gold].",
+  
   
   "LEAGUEANCIENTS-BASTION.title": "Locket of the Iron Solari",
   "LEAGUEANCIENTS-BASTION.description": "ALL players gain {Block:diff()} [gold]Block[/gold].",

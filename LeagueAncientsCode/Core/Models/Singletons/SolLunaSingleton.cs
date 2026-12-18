@@ -1,5 +1,6 @@
 ﻿using BaseLib.Abstracts;
 using LeagueAncients.Core.Entities.Cards;
+using LeagueAncients.Core.Models.Enchantments;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
 
@@ -16,7 +17,7 @@ public class SolLunaSingleton() : CustomSingletonModel(HookType.Combat)
             cards.Insert(0, solCard);
         }
 
-        var lunaCards = cards.Where(c => c.Keywords.Contains(LaCardKeyword.Luna)).ToList();
+        var lunaCards = cards.Where(c => c.Enchantment is Luna).ToList();
         var insertLast = cards.Count - 1;
         foreach (var lunaCard in lunaCards)
         {

@@ -52,7 +52,17 @@ public class Zoe : LeagueAncientsAncientModel
     public override Color DialogueColor => new("3C1931");
 
 
-    public override IEnumerable<EventOption> AllPossibleEventOptions => [..OptionPool1, ..OptionPool2, ..OptionPool3, ..SeaGlassOptions];
+    
+    //public override bool IsValidForAct(ActModel act) => !RunConfigSnapshot.Active.DisableLeagueAncients && act.Index is 1 or 2;
+    // Force Zoe to be Act 3 until we have actual Act 3 ancients
+
+    // Index == 0 => disabled
+    public override bool IsValidForAct(ActModel act)
+    {
+        return !RunConfigSnapshot.Active.DisableLeagueAncients && act.Index == 0;
+    }
+    
+    public override IEnumerable<EventOption> AllPossibleEventOptions => []; //[..OptionPool1, ..OptionPool2, ..OptionPool3, ..SeaGlassOptions];
 
     private IEnumerable<EventOption> OptionPool1 =>
     [
@@ -89,15 +99,6 @@ public class Zoe : LeagueAncientsAncientModel
 
             return list;
         }
-    }
-
-    //public override bool IsValidForAct(ActModel act) => !RunConfigSnapshot.Active.DisableLeagueAncients && act.Index is 1 or 2;
-    // Force Zoe to be Act 3 until we have actual Act 3 ancients
-
-    // Index == 0 => disabled
-    public override bool IsValidForAct(ActModel act)
-    {
-        return !RunConfigSnapshot.Active.DisableLeagueAncients && act.Index == 0;
     }
 
     protected override IReadOnlyList<EventOption> GenerateInitialEventOptions()

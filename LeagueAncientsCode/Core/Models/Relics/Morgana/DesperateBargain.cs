@@ -12,7 +12,7 @@ using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.Saves.Runs;
 
 namespace LeagueAncients.Core.Models.Relics;
-
+// TODO: Softlocks the compendium relic window when opening.
 /// <summary>
 ///     Get the two other offers before the boss fight
 /// </summary>
