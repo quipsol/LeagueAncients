@@ -11,7 +11,7 @@ namespace LeagueAncients.Core.Models.Cards;
 /// Deal damage to ALL enemies. If Fatal, reduce its cost permanently.
 public class Moonfall() : LeagueAncientsCardModel(3, CardType.Attack, CardRarity.Ancient, TargetType.AllEnemies)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(12, DamageProps.card), new EnergyVar(1)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(25, DamageProps.card), new EnergyVar(1)];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(StaticHoverTip.Fatal)];
     protected override HashSet<CardTag> CanonicalTags => [];
@@ -30,6 +30,6 @@ public class Moonfall() : LeagueAncientsCardModel(3, CardType.Attack, CardRarity
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(5);
+        DynamicVars.Damage.UpgradeValueBy(8);
     }
 }
