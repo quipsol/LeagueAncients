@@ -13,7 +13,7 @@ namespace LeagueAncients.Core.Models.Cards;
 public class CrescentStrike() : LeagueAncientsCardModel(1, CardType.Attack, CardRarity.Ancient, TargetType.AnyEnemy)
 {
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(9, DamageProps.card), new PowerVar<Moonlight>(1)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(9, DamageProps.card), new PowerVar<MoonlightPower>(1)];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => []; // TODO
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
@@ -23,7 +23,7 @@ public class CrescentStrike() : LeagueAncientsCardModel(1, CardType.Attack, Card
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target)
                     .WithHitFx(VfxCmd.slashPath).Execute(choiceContext);
-        await PowerCmd.Apply<Moonlight>(choiceContext, cardPlay.Target, DynamicVars[nameof(Moonlight)].BaseValue, Owner.Creature, this);
+        await PowerCmd.Apply<MoonlightPower>(choiceContext, cardPlay.Target, DynamicVars[nameof(MoonlightPower)].BaseValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3m);

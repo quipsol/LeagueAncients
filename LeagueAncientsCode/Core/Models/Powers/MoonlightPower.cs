@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.Models;
 namespace LeagueAncients.Core.Models.Powers;
 
 
-public class Moonlight : LeagueAncientsPowerModel
+public class MoonlightPower : LeagueAncientsPowerModel
 {
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Single;

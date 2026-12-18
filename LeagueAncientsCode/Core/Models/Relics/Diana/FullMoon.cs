@@ -1,6 +1,5 @@
 ﻿using BaseLib.Utils;
 using LeagueAncients.Core.Models.Cards;
-using LeagueAncients.Core.Models;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Relics;
