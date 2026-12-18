@@ -37,8 +37,9 @@ public class Diana : LeagueAncientsAncientModel
 
     private IEnumerable<EventOption> OptionPool1 =>
     [
-                RelicOption<SisterOfTheMoon>(),
-                RelicOption<BottledMoonlight>(),
+                RelicOption<DaughterOfTheMoon>(),
+                //RelicOption<SisterOfTheMoon>(),
+                //RelicOption<BottledMoonlight>(),
     ];
 
     private IEnumerable<EventOption> OptionPool2 =>
