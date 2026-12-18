@@ -119,7 +119,7 @@
   "LEAGUEANCIENTS-ECLIPSE.description": "At combat start, gain [blue]{DexterityPower:diff()}[/blue] [gold]Dexterity[/gold]. At the end of your first {DexterityPower:diff()} turns, lose [blue]1[/blue] [gold]Dexterity[/gold].",
   "LEAGUEANCIENTS-ECLIPSE.flavor": "",
   "LEAGUEANCIENTS-BOTTLED_MOONLIGHT.title": "Bottled Moonlight",
-  "LEAGUEANCIENTS-BOTTLED_MOONLIGHT.description": "Lose a potion slot. Double the amount of potions you find.",
+  "LEAGUEANCIENTS-BOTTLED_MOONLIGHT.description": "Lose {LosePotionAmount} potion {LosePotionAmount:plural:slot|slots}. Multiply the chance for a potion by {PotionChanceMultiplier}.",
   "LEAGUEANCIENTS-BOTTLED_MOONLIGHT.flavor": "",
   "LEAGUEANCIENTS-FULL_MOON.title": "Full Moon",
   "LEAGUEANCIENTS-FULL_MOON.description": "Upon pickup, add [blue]{Cards}[/blue] [gold]MoonFall[/gold] to your [gold]Deck[/gold].",

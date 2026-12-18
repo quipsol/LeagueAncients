@@ -33,7 +33,7 @@ public class BottledMoonlight : LeagueAncientsRelicModel
     private const string POTION_CHANCE_MULTIPLIER = "PotionChanceMultiplier";
     public override RelicRarity Rarity => RelicRarity.Ancient;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new(LOSE_POTION_AMOUNT, 1), new(POTION_CHANCE_MULTIPLIER, 2)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new(LOSE_POTION_AMOUNT, 1), new(POTION_CHANCE_MULTIPLIER, 3)];
 
 
     public override async Task AfterObtained()
