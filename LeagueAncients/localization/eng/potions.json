@@ -1,4 +1,6 @@
 ﻿{
   "LEAGUEANCIENTS-BOTTLED_STARLIGHT.title": "Bottled Starlight",
-  "LEAGUEANCIENTS-BOTTLED_STARLIGHT.description": "Gain [blue]{IntangiblePower:diff()}[/blue] [gold]Intangible[/gold]."
+  "LEAGUEANCIENTS-BOTTLED_STARLIGHT.description": "Gain [blue]{IntangiblePower:diff()}[/blue] [gold]Intangible[/gold].",
+  "LEAGUEANCIENTS-MOONSHINE.title": "Moonshine",
+  "LEAGUEANCIENTS-MOONSHINE.description": "Gain [blue]{IntangiblePower:diff()}[/blue] [gold]Intangible[/gold]."
 }

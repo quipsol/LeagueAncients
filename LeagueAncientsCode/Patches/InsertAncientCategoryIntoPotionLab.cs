@@ -12,7 +12,8 @@ using MegaCrit.Sts2.Core.Nodes.Screens.PotionLab;
 using MegaCrit.Sts2.Core.Saves;
 
 namespace LeagueAncients.Patches;
-
+// TODO:
+// Every time you open the Potion Lab it adds them again, without removing the previous entries.
 [HarmonyPatch]
 public static class InsertAncientCategoryIntoPotionLab
 {

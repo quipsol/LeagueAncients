@@ -39,7 +39,7 @@ public class Diana : LeagueAncientsAncientModel
     [
                 //RelicOption<DaughterOfTheMoon>(),
                 //RelicOption<SisterOfTheMoon>(),
-                RelicOption<BottledMoonlight>(),
+                RelicOption<MoonRocks>(),
     ];
 
     private IEnumerable<EventOption> OptionPool2 =>
