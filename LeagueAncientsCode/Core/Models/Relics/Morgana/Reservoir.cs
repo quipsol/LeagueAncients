@@ -34,4 +34,8 @@ public class Reservoir : LeagueAncientsRelicModel
     {
         return creature == Owner.Creature ? Owner.Creature.MaxHp : amount;
     }
-} // TODO: in compendium "lose half" in event "use calculated to get value" while obtained "You lost X Max Hp."
+} 
+// TODO: in compendium "lose half" in event "use calculated to get value" while obtained "You lost X Max Hp."
+// TODO: In general, improve Relic text in various states of the game.
+
+// TODO: Change Rest RestSite option text when owning the relic to say "Heal to full HP."

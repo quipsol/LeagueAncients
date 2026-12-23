@@ -102,6 +102,7 @@ public class DesperateBargain : LeagueAncientsRelicModel
 
     private void UpdateRelicList()
     {
+        if (IsCanonical) return;
         Status = SerializableRelics.Count <= 0 ? RelicStatus.Disabled : RelicStatus.Normal;
         var stringVar = (StringVar)DynamicVars[RELIC_TITLES];
         stringVar.StringValue = SerializableRelics.Count == 0

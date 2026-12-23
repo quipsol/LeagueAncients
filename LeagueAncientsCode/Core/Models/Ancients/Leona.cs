@@ -51,10 +51,9 @@ public class Leona : LeagueAncientsAncientModel
                 RelicOption<SisterOfTheSun>()
     ];
 
-    public override bool IsValidForAct(ActModel act)
-    {
-        return !RunConfigSnapshot.Active.DisableLeagueAncients && act.Index == 2;
-    }
+   // public override bool IsValidForAct(ActModel act) =>!RunConfigSnapshot.Active.DisableLeagueAncients && act.Index == 2;
+    public override bool IsValidForAct(ActModel act) => false;
+    
 
     protected override IReadOnlyList<EventOption> GenerateInitialEventOptions()
     {

@@ -57,10 +57,9 @@ public class Zoe : LeagueAncientsAncientModel
     // Force Zoe to be Act 3 until we have actual Act 3 ancients
 
     // Index == 0 => disabled
-    public override bool IsValidForAct(ActModel act)
-    {
-        return !RunConfigSnapshot.Active.DisableLeagueAncients && act.Index == 0;
-    }
+    //public override bool IsValidForAct(ActModel act) => !RunConfigSnapshot.Active.DisableLeagueAncients && act.Index == 0;
+    public override bool IsValidForAct(ActModel act) => false;
+    
     
     public override IEnumerable<EventOption> AllPossibleEventOptions => []; //[..OptionPool1, ..OptionPool2, ..OptionPool3, ..SeaGlassOptions];
 

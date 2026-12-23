@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace LeagueAncients.Core.Models.Cards;
-
+// TODO: Needs to save cost reduction to run
 /// Deal damage to ALL enemies. If Fatal, reduce its cost permanently.
 public class Moonfall() : LeagueAncientsCardModel(3, CardType.Attack, CardRarity.Ancient, TargetType.AllEnemies)
 {
@@ -17,7 +17,7 @@ public class Moonfall() : LeagueAncientsCardModel(3, CardType.Attack, CardRarity
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var attackCommand = await DamageCmd.Attack(DynamicVars.Damage.BaseValue).WithHitCount(2).FromCard(this, cardPlay)
+        var attackCommand = await DamageCmd.Attack(DynamicVars.Damage.BaseValue).WithHitCount(1).FromCard(this, cardPlay)
                     .TargetingAllOpponents(CombatState!)
                     .Execute(choiceContext);
         if (attackCommand.Results.Any(rl => rl.Any(r => r.WasTargetKilled)))

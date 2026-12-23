@@ -14,14 +14,14 @@ namespace LeagueAncients.Core.Models.Relics;
 public class MoonSilver : LeagueAncientsRelicModel
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<VigorPower>(2)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<VigorPower>(4)];
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (cardPlay.Player != Owner && cardPlay.Card.Type is not CardType.Skill) return;
+        if (cardPlay.Player != Owner || cardPlay.Card.Type is not CardType.Skill) return;
         await PowerCmd.Apply<VigorPower>(choiceContext, Owner.Creature, DynamicVars[nameof(VigorPower)].BaseValue, Owner.Creature, null);
     }
 
-    // Leave this at 2 vigor per skill for now. That already seems decent.
+    // Leave this at 4 vigor per skill for now. That already seems decent.
     // If I do end up wanting Vigor multiplicative scaling I likely need to create an Interface and iterate over it in vigor power
 }

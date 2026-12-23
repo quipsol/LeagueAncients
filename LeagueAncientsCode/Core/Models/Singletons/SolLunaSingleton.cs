@@ -1,7 +1,9 @@
 ﻿using BaseLib.Abstracts;
 using LeagueAncients.Core.Entities.Cards;
 using LeagueAncients.Core.Models.Enchantments;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 
 namespace LeagueAncients.Core.Models.Singletons;

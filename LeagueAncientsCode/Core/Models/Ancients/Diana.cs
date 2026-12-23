@@ -37,22 +37,22 @@ public class Diana : LeagueAncientsAncientModel
 
     private IEnumerable<EventOption> OptionPool1 =>
     [
-                RelicOption<DaughterOfTheMoon>(),
+                //RelicOption<DaughterOfTheMoon>(),
                 //RelicOption<SisterOfTheMoon>(),
-                //RelicOption<BottledMoonlight>(),
+                RelicOption<BottledMoonlight>(),
     ];
 
     private IEnumerable<EventOption> OptionPool2 =>
     [
                 RelicOption<PaleCascade>(),
-                RelicOption<LunariAmulet>(),
+                //RelicOption<LunariAmulet>(),
     ];
 
     private IEnumerable<EventOption> OptionPool3 =>
     [
                 RelicOption<MoonSilver>(),
-                RelicOption<FullMoon>(),
-                RelicOption<RedMoon>(),
+                //RelicOption<FullMoon>(),
+                //RelicOption<RedMoon>(),
     ];
 
     public override bool IsValidForAct(ActModel act)

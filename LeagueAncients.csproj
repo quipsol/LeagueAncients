@@ -40,5 +40,10 @@
         <Folder Include="LeagueAncients\images\events\" />
     </ItemGroup>
 
+
+    <ItemGroup>
+      <PackageReference Update="Alchyr.Sts2.ModAnalyzers" Version="0.2.2" />
+    </ItemGroup>
+
    
 </Project>
