@@ -7,6 +7,7 @@ using LeagueAncients.Core.Models.Multiplayer;
 using LeagueAncients.Logging;
 using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Saves.Runs;
+using TempoLib;
 
 namespace LeagueAncients;
 
@@ -30,6 +31,7 @@ public partial class MainFile : Node
         // Harmony Patching
         Harmony harmony = new(MOD_ID);
         harmony.PatchAll(assembly);
+
         
         ModLog.Info("Adding SavedProperty support for List<SerializableRelic> through BaseLib.");
         ExtendedSaveTypes.RegisterListSaveType<SerializableRelic>();

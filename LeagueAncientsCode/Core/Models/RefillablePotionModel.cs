@@ -1,6 +1,7 @@
 ﻿using HarmonyLib;
 using LeagueAncients.Logging;
 using LeagueAncients.ReflectionHelper;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Potions;
@@ -29,12 +30,23 @@ public abstract class RefillablePotionModel : LeagueAncientsPotionModel
     protected virtual void IsFilledChanged()
     {
         ModLog.Info($"IsFilled changed to: {IsFilled}.", LogTopic.Model | LogTopic.Logic);
-        var nPotionHolder = NRun.Instance?.GlobalUi.TopBar.PotionContainer.Holders.FirstOrDefault(holder => holder.Potion?.Model == this);
+        UpdateNTopBarPotionHolder(this);
+    }
+
+    /// <summary>
+    /// Updates the NTopBar potion holder if the potion belongs to the Player.
+    /// </summary>
+    /// <param name="potion">The Refillable potion to update</param>
+    private static void UpdateNTopBarPotionHolder(RefillablePotionModel potion)
+    {
+        if (!LocalContext.IsMe(potion.Owner)) return;
+        var nPotionHolder = NRun.Instance?.GlobalUi.TopBar.PotionContainer.Holders.FirstOrDefault(holder => holder.Potion?.Model == potion);
         if (nPotionHolder is null) return;
         var nPotion = nPotionHolder.Potion;
         if (nPotion is null) return;
         NPotionReload(nPotion);
-        if(IsFilled) SetDisabledUntilPotionRemoved(ref nPotionHolder, false);
+        if(potion.IsFilled) SetDisabledUntilPotionRemoved(ref nPotionHolder, false);
+        // TODO: Flash Potion
     }
  
     #region Patches
@@ -55,9 +67,12 @@ public abstract class RefillablePotionModel : LeagueAncientsPotionModel
         // Stops Graying
         [HarmonyPatch(typeof(NPotionHolder), "GrayPotionHolderUntilPlayedAfterDelay")]
         [HarmonyPrefix]
-        private static bool StopGraying(NPotionHolder __instance)
+        private static bool StopGraying(NPotionHolder __instance, ref Task __result)
         {
-            return __instance.Potion?.Model is not RefillablePotionModel;
+            if (__instance.Potion?.Model is not RefillablePotionModel)
+                return true;
+            __result = Task.CompletedTask;
+            return false;
         }
     }
     #endregion Patches

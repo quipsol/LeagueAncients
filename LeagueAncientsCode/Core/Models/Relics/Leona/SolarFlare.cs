@@ -14,7 +14,7 @@ namespace LeagueAncients.Core.Models.Relics;
 public class SolarFlare : LeagueAncientsRelicModel
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPotion<Moonshine>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPotion<ConcentratedSun>()];
     public override bool HasUponPickupEffect => true;
-    public override async Task AfterObtained() => await PotionCmd.TryToProcure<Moonshine>(Owner);
+    public override async Task AfterObtained() => await PotionCmd.TryToProcure<ConcentratedSun>(Owner);
 }

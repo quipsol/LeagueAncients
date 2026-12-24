@@ -10,7 +10,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.RelicPools;
 
 namespace LeagueAncients.Core.Models.Relics;
-
+// TODO: Only lose a third at most. half is too much.
 /// Lose max hp. Rest Site heal now heals to full hp
 [Pool(typeof(EventRelicPool))]
 public class Reservoir : LeagueAncientsRelicModel

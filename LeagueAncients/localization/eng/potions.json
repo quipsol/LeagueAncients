@@ -4,5 +4,7 @@
   "LEAGUEANCIENTS-MOONSHINE.title": "Moonshine",
   "LEAGUEANCIENTS-MOONSHINE.description": "Reduce the cost of ALL cards in your hand by {Energy:energyIcons()} until the end of combat.\\nRefills itself at the start of combat.",
   "LEAGUEANCIENTS-CONCENTRATED_SUN.title": "Concentrated Sun",
-  "LEAGUEANCIENTS-CONCENTRATED_SUN.description": "Gain {Energy:energyIcons()}\\nRefills itself at the start of combat."
+  "LEAGUEANCIENTS-CONCENTRATED_SUN.description": "Gain {Energy:energyIcons()}\\nRefills itself at the start of combat.",
+  "LEAGUEANCIENTS-ANGELIC_TEAR.title": "Angelic Tear",
+  "LEAGUEANCIENTS-ANGELIC_TEAR.description": "Exhaust ALL [gold]Curse[/gold] and [gold]Status[/gold] cards from your Deck.\\nRefills itself when you enter a [gold]Rest Site[/gold] or gain a [gold]Curse[/gold]."
 }

@@ -44,6 +44,7 @@
 
     <ItemGroup>
       <PackageReference Update="Alchyr.Sts2.ModAnalyzers" Version="0.2.2" />
+      <PackageReference Include="Pikcube.TempoLib" Version="0.0.4" />
     </ItemGroup>
 
    
