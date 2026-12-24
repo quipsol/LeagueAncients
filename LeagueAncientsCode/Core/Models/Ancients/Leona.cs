@@ -43,12 +43,12 @@ public class Leona : LeagueAncientsAncientModel
 
     private IEnumerable<EventOption> OptionPool2 =>
     [
-                RelicOption<SisterOfTheSun>()
+                RelicOption<Eclipse>()
     ];
 
     private IEnumerable<EventOption> OptionPool3 =>
     [
-                RelicOption<SisterOfTheSun>()
+                RelicOption<SolarFlare>()
     ];
 
    // public override bool IsValidForAct(ActModel act) =>!RunConfigSnapshot.Active.DisableLeagueAncients && act.Index == 2;

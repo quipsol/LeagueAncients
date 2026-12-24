@@ -1,11 +1,8 @@
 ﻿using BaseLib.Utils;
-using LeagueAncients.Core.Models;
 using LeagueAncients.Core.Models.Potions;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.HoverTips;
-using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models.Potions;
 using MegaCrit.Sts2.Core.Models.RelicPools;
 
 namespace LeagueAncients.Core.Models.Relics;

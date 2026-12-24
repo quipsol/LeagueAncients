@@ -1,21 +1,4 @@
 {
-  "LEAGUEANCIENTS-REJUVENATION_BEAD.title": "Rejuvenation Bead",
-  "LEAGUEANCIENTS-REJUVENATION_BEAD.description": "The first time you enter a [gold]Rest Site[/gold], Heal to Max HP",
-  "LEAGUEANCIENTS-REJUVENATION_BEAD.flavor": "",
-
-  "LEAGUEANCIENTS-SORAKAS_COMPASSION_RELIC.title": "Soraka's Compassion",
-  "LEAGUEANCIENTS-SORAKAS_COMPASSION_RELIC.description": "Upon pickup, add [blue]1[/blue] [gold]Soraka's Compassion[/gold] into your deck and enchant it with [gold]Potential[/gold] [blue]1[/blue]",
-  "LEAGUEANCIENTS-SORAKAS_COMPASSION_RELIC.eventDescription": "Add [blue]1[/blue] [gold]Soraka's Compassion[/gold] into your deck and enchant it with [gold]Potential[/gold] [blue]1[/blue]",
-  "LEAGUEANCIENTS-SORAKAS_COMPASSION_RELIC.flavor": "",
-
-  "LEAGUEANCIENTS-TIME_CAPSULE.title": "Time Capsule",
-  "LEAGUEANCIENTS-TIME_CAPSULE.description": "Upon pickup, remove [blue]2[/blue] [red]Strike[/red] and [green]Defend[/green] from your deck.\nAfter each [gold]Elite[/gold] or [gold]Boss[/gold] combat, randomly add [blue]1[/blue] back.{CardTitles.StringValue:cond:\\n\\nCards in Stasis:\\n{}|}",
-  "LEAGUEANCIENTS-TIME_CAPSULE.eventDescription": "Remove [blue]2[/blue] [red]Strike[/red] and [green]Defend[/green] from your deck. After each [gold]Elite[/gold] or [gold]Boss[/gold] combat, randomly add [blue]1[/blue] back.{CardTitles.StringValue:cond:\\n\\nCards in Stasis:\\n{}|}",
-  "LEAGUEANCIENTS-TIME_CAPSULE.flavor": "",
-
-
-
-
   "LEAGUEANCIENTS-JUSTICARS_FLAIL.title": "Justicars Flail",
   "LEAGUEANCIENTS-JUSTICARS_FLAIL.description": "After you break an enemies [gold]Block[/gold], apply [blue]{WeakPower:diff()}[/blue] [gold]Weak[/gold] and [blue]{VulnerablePower:diff()}[/blue] [gold]Vulnerable[/gold].",
   "LEAGUEANCIENTS-JUSTICARS_FLAIL.flavor": "",
@@ -25,7 +8,6 @@
   "LEAGUEANCIENTS-JUSTICARS_SWORD.title": "Justicars Sword",
   "LEAGUEANCIENTS-JUSTICARS_SWORD.description": "Whenever you play an [red]Attack[/red] gain {SwordOfJusticeStrengthPower:diff()} Strength until the end of your turn.",
   "LEAGUEANCIENTS-JUSTICARS_SWORD.flavor": "",
-
   "LEAGUEANCIENTS-BLOODIED_RING.title": "Bloodied Ring",
   "LEAGUEANCIENTS-BLOODIED_RING.description": "If you only played [red]attacks[/red] last turn, gain {Energy:energyIcons()} at the start of your turn.",
   "LEAGUEANCIENTS-BLOODIED_RING.flavor": "",
@@ -35,7 +17,6 @@
   "LEAGUEANCIENTS-GUIDING_LIGHT.title": "Guiding Light",
   "LEAGUEANCIENTS-GUIDING_LIGHT.description": "The first [red]Attack[/red] you play each turn costs {energyPrefix:energyIcons(1)} less.",
   "LEAGUEANCIENTS-GUIDING_LIGHT.flavor": "",
-  
   "LEAGUEANCIENTS-DIVINE_IDOL.title": "Divine Idol",
   "LEAGUEANCIENTS-DIVINE_IDOL.description": "Upon pickup, add {InRun:[blue]1[/blue] [gold]{IsMultiplayer:Greater |}Divine Intervention[/gold]|an [gold]Intervention[/gold]} to your [gold]Deck[/gold].",
   "LEAGUEANCIENTS-DIVINE_IDOL.flavor": "",
@@ -111,15 +92,9 @@
   "LEAGUEANCIENTS-BURDEN.description": "Upon pickup, add [blue]1[/blue] [gold]Burden[/gold] into your deck.",
   "LEAGUEANCIENTS-BURDEN.flavor": "",
   
-  
-  "LEAGUEANCIENTS-SISTER_OF_THE_SUN.title": "Sister of the Sun",
-  "LEAGUEANCIENTS-SISTER_OF_THE_SUN.description": "Gain {Energy:energyIcons()} at the start of your even turns.",
-  "LEAGUEANCIENTS-SISTER_OF_THE_SUN.flavor": "",
-  "LEAGUEANCIENTS-ECLIPSE.title": "Eclipse",
-  "LEAGUEANCIENTS-ECLIPSE.description": "At combat start, gain [blue]{DexterityPower:diff()}[/blue] [gold]Dexterity[/gold]. At the end of your first {DexterityPower:diff()} turns, lose [blue]1[/blue] [gold]Dexterity[/gold].",
-  "LEAGUEANCIENTS-ECLIPSE.flavor": "",
+
   "LEAGUEANCIENTS-MOON_ROCKS.title": "Moon Rocks",
-  "LEAGUEANCIENTS-MOON_ROCKS.description": "Gain a special Potion.",
+  "LEAGUEANCIENTS-MOON_ROCKS.description": "Gain [gold]Moonshine[/gold].",
   "LEAGUEANCIENTS-MOON_ROCKS.flavor": "",
   "LEAGUEANCIENTS-FULL_MOON.title": "Full Moon",
   "LEAGUEANCIENTS-FULL_MOON.description": "Upon pickup, add [blue]{Cards}[/blue] [gold]MoonFall[/gold] to your [gold]Deck[/gold].",
@@ -144,6 +119,17 @@
   "LEAGUEANCIENTS-PALE_CASCADE.title": "Pale Cascade",
   "LEAGUEANCIENTS-PALE_CASCADE.description": "The first {Triggers:plural:time|{} times} each combat you take attack damage, gain {PaleCascadePower:diff()} [gold]Block[/gold] at the start of your next turn.",
   "LEAGUEANCIENTS-PALE_CASCADE.flavor": "",
+
+  
+  "LEAGUEANCIENTS-SISTER_OF_THE_SUN.title": "Sister of the Sun",
+  "LEAGUEANCIENTS-SISTER_OF_THE_SUN.description": "Gain {Energy:energyIcons()} at the start of your even turns.",
+  "LEAGUEANCIENTS-SISTER_OF_THE_SUN.flavor": "",
+  "LEAGUEANCIENTS-ECLIPSE.title": "Eclipse",
+  "LEAGUEANCIENTS-ECLIPSE.description": "At combat start, gain [blue]{DexterityPower:diff()}[/blue] [gold]Dexterity[/gold]. At the end of your first {DexterityPower:diff()} turns, lose [blue]1[/blue] [gold]Dexterity[/gold].",
+  "LEAGUEANCIENTS-ECLIPSE.flavor": "",
+  "LEAGUEANCIENTS-SOLAR_FLARE.title": "Solar Flare",
+  "LEAGUEANCIENTS-SOLAR_FLARE.description": "Gain [gold]Concentrated Sun[/gold].",
+  "LEAGUEANCIENTS-SOLAR_FLARE.flavor": "",
   
   "LEAGUEANCIENTS-EMPTY_RELIC.title": "",
   "LEAGUEANCIENTS-EMPTY_RELIC.description": "",

@@ -2,5 +2,7 @@
   "LEAGUEANCIENTS-BOTTLED_STARLIGHT.title": "Bottled Starlight",
   "LEAGUEANCIENTS-BOTTLED_STARLIGHT.description": "Gain [blue]{IntangiblePower:diff()}[/blue] [gold]Intangible[/gold].",
   "LEAGUEANCIENTS-MOONSHINE.title": "Moonshine",
-  "LEAGUEANCIENTS-MOONSHINE.description": "Gain [blue]{IntangiblePower:diff()}[/blue] [gold]Intangible[/gold]."
+  "LEAGUEANCIENTS-MOONSHINE.description": "Reduce the cost of ALL cards in your hand by {Energy:energyIcons()} until the end of combat.\\nRefills itself at the start of combat.",
+  "LEAGUEANCIENTS-CONCENTRATED_SUN.title": "Concentrated Sun",
+  "LEAGUEANCIENTS-CONCENTRATED_SUN.description": "Gain {Energy:energyIcons()}\\nRefills itself at the start of combat."
 }

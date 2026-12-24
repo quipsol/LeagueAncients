@@ -123,6 +123,26 @@ public static class Members
         var field = GetBackingField(property) ?? throw new MissingFieldException(
                     $"No setter or backing field for {property.DeclaringType}.{property.Name}");
 
+        return CreateFieldSetter<T, TValue>(field);
+    }
+    
+    
+    /// <summary>
+    /// Creates a setter for a field by name (including private and readonly fields).
+    /// Searches base classes too.
+    /// </summary>
+    public static RefSetter<T, TValue> CreateFieldSetter<T, TValue>(string fieldName)
+    {
+        var field = AccessTools.Field(typeof(T), fieldName) ?? throw new MissingFieldException(typeof(T).FullName, fieldName);
+        return CreateFieldSetter<T, TValue>(field);
+    }
+
+    /// <summary>Creates a setter that writes the given instance field.</summary>
+    public static RefSetter<T, TValue> CreateFieldSetter<T, TValue>(FieldInfo field)
+    {
+        if (field.IsStatic) throw new NotSupportedException($"Field {field.DeclaringType}.{field.Name} is static.");
+        if (field.FieldType != typeof(TValue)) throw new ArgumentException($"Field {field.DeclaringType}.{field.Name} is {field.FieldType}, not {typeof(TValue)}.");
+
         if (typeof(T).IsValueType)
             return (ref T target, TValue value) => field.SetValueDirect(__makeref(target), value!);
         return (ref T target, TValue value) => field.SetValue(target, value);

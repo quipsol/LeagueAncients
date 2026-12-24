@@ -24,9 +24,9 @@ file static class Caches
 /// </summary>
 /// <param name="parent">The object instance (if the property isn't static).</param>
 /// <param name="name">The property's name.</param>
-/// /// <typeparam name="TParent">The type of the class where the property is defined.</typeparam>
+/// <typeparam name="TParent">The type of the class where the property is defined.</typeparam>
 /// <typeparam name="T">The type of the property.</typeparam>
-public  readonly struct  PrivatePropertyWrapper<TParent, T>(TParent parent, string name) where TParent : class
+public  readonly struct  PrivatePropertyWrapper<TParent, T>(TParent? parent, string name) where TParent : class
 {
 
     private readonly PropertyInfo _propertyInfo = Resolve(name);
@@ -64,7 +64,7 @@ public  readonly struct  PrivatePropertyWrapper<TParent, T>(TParent parent, stri
 /// </summary>
 /// <param name="parent">The object instance (if the field isn't static).</param>
 /// <param name="name">The field's name.</param>
-/// /// <typeparam name="TParent">The type of the class where the field is defined.</typeparam>
+/// <typeparam name="TParent">The type of the class where the field is defined.</typeparam>
 /// <typeparam name="T">The type of the field.</typeparam>
 public readonly struct PrivateFieldWrapper<TParent, T>(TParent? parent, string name) where TParent : class
 {
