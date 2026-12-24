@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Potions;
+using TempoLib;
 
 namespace LeagueAncients.Core.Models;
 
@@ -63,17 +64,15 @@ public abstract class RefillablePotionModel : LeagueAncientsPotionModel
             refillablePotion.IsFilled = false;
             return false;
         }
-        
+
         // Stops Graying
-        [HarmonyPatch(typeof(NPotionHolder), "GrayPotionHolderUntilPlayedAfterDelay")]
-        [HarmonyPrefix]
-        private static bool StopGraying(NPotionHolder __instance, ref Task __result)
+        [TempoPatch(typeof(NPotionHolder), "GrayPotionHolderUntilPlayedAfterDelay")]
+        private static class TempoWrapper // :(
         {
-            if (__instance.Potion?.Model is not RefillablePotionModel)
-                return true;
-            __result = Task.CompletedTask;
-            return false;
+            [TempoAsyncPrefix]
+            private static TempoReturn StopGraying(NPotionHolder __instance) => __instance.Potion?.Model is RefillablePotionModel ? TempoReturn.Return() : TempoReturn.Continue();
         }
+       
     }
     #endregion Patches
 }

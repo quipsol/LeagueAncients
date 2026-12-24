@@ -11,6 +11,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Rooms;
+using TempoLib;
 
 namespace LeagueAncients.Core.Models.Potions;
 
@@ -48,25 +49,22 @@ public class AngelicTear : RefillablePotionModel
         // in Multiplayer, this needs to be improved.
     }
 
-    [HarmonyPatch]
+    [TempoPatch(typeof(CardPileCmd), nameof(CardPileCmd.Add), 
+                typeof(IEnumerable<CardModel>), typeof(CardPile), typeof(CardPilePosition), typeof(AbstractModel), typeof(bool), typeof(bool))]
     private static class CardPileAddResultPatch
     {
-        [HarmonyPatch(typeof(CardPileCmd), nameof(CardPileCmd.Add))]
-        [HarmonyPatch([typeof(IEnumerable<CardModel>), typeof(CardPile), typeof(CardPilePosition), typeof(AbstractModel), typeof(bool), typeof(bool)])]
-        [HarmonyPostfix]
-        private static async Task<IReadOnlyList<CardPileAddResult>> CheckForAddCurseToDeck(Task<IReadOnlyList<CardPileAddResult>> __result)
+        [TempoAsyncPostfix]
+        private static void CheckForAddCurseToDeck(IReadOnlyList<CardPileAddResult> __result)
         {
-            var results = await __result;
-            foreach (var result in results)
+            foreach (var result in __result)
             {
-                if (result.cardAdded?.Type is not CardType.Curse || result.targetPile is not PileType.Deck) continue;
+                if (result.cardAdded.Type is not CardType.Curse || result.targetPile is not PileType.Deck) continue;
                 foreach (var potion in result.cardAdded.Owner.Potions.OfType<AngelicTear>())
                 {
                     potion.IsFilled = true;
                     potion.AfterUsageCanceled(); // Only sets `IsQueued` to false
                 }
             }
-            return results;
         }
     }
 }

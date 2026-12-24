@@ -15,6 +15,6 @@ public class DivineInterventionPower : LeagueAncientsPowerModel
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
         await CreatureCmd.Damage(choiceContext, CombatState.HittableEnemies, Amount, ValueProp.Unpowered, Owner);
-        await PowerCmd.Decrement(this);
+        await PowerCmd.Remove(this);
     }
 }
