@@ -19,16 +19,16 @@ public class JusticarsFlail : LeagueAncientsRelicModel
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WeakPower>(2), new PowerVar<VulnerablePower>(2)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WeakPower>(), HoverTipFactory.FromPower<VulnerablePower>()];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<VulnerablePower>(2), new CardsVar(2), new EnergyVar(2)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VulnerablePower>(), HoverTipFactory.ForEnergy(this)];
 
 
     public override async Task AfterBlockBroken(PlayerChoiceContext choiceContext, Creature target, Creature? breaker)
     {
-        if (!target.IsMonster || target.IsDead)
-            return;
+        if (!target.IsMonster || target.IsDead) return;
         Flash();
-        await PowerCmd.Apply<WeakPower>(new ThrowingPlayerChoiceContext(), target, DynamicVars[nameof(WeakPower)].BaseValue, Owner.Creature, null);
         await PowerCmd.Apply<VulnerablePower>(new ThrowingPlayerChoiceContext(), target, DynamicVars[nameof(VulnerablePower)].BaseValue, Owner.Creature, null);
+        await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);
+        await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, Owner);
     }
 }

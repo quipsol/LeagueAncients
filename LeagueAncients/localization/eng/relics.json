@@ -1,6 +1,6 @@
 {
   "LEAGUEANCIENTS-JUSTICARS_FLAIL.title": "Justicars Flail",
-  "LEAGUEANCIENTS-JUSTICARS_FLAIL.description": "After you break an enemies [gold]Block[/gold], apply [blue]{WeakPower:diff()}[/blue] [gold]Weak[/gold] and [blue]{VulnerablePower:diff()}[/blue] [gold]Vulnerable[/gold].",
+  "LEAGUEANCIENTS-JUSTICARS_FLAIL.description": "After you break an enemies [gold]Block[/gold], apply [blue]{VulnerablePower:diff()}[/blue] [gold]Vulnerable[/gold] to the target, draw [blue]{Cards}[/blue] {Cards:plural:card|cards} and gain {Energy:energyIcons()}.",
   "LEAGUEANCIENTS-JUSTICARS_FLAIL.flavor": "",
   "LEAGUEANCIENTS-JUSTICARS_SPEAR.title": "Justicars Spear",
   "LEAGUEANCIENTS-JUSTICARS_SPEAR.description": "At the beginning of combat gain [gold]Vigor[/gold] equal to twice the amount of [gold]Relics[/gold] you have.{IsEvent: ([blue]{CalculatedVigor:diff()}[/blue])|{HasOwner:\n\nGrants [blue]{CalculatedVigor:diff()}[/blue] [gold]Vigor[/gold].|}}",

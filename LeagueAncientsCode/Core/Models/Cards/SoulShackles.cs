@@ -16,7 +16,7 @@ public class SoulShackles() : LeagueAncientsCardModel(-1, CardType.Curse, CardRa
     // public override string BetaPortraitPath => "res://LeagueAncients/images/card_portraits/colorless_ancient_placeholder.png";
     // public override string PortraitPath => "res://LeagueAncients/images/card_portraits/colorless_ancient_placeholder.png";
     // public override string CustomPortraitPath => "res://LeagueAncients/images/card_portraits/colorless_ancient_placeholder.png";
-
+    public override bool CanBeGeneratedByModifiers => false;
     public override int MaxUpgradeLevel => 0;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1)];
