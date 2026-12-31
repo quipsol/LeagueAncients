@@ -6,5 +6,7 @@
   "LEAGUEANCIENTS-CONCENTRATED_SUN.title": "Concentrated Sun",
   "LEAGUEANCIENTS-CONCENTRATED_SUN.description": "Gain {Energy:energyIcons()}\\nRefills itself at the start of combat.",
   "LEAGUEANCIENTS-ANGELIC_TEAR.title": "Angelic Tear",
-  "LEAGUEANCIENTS-ANGELIC_TEAR.description": "Exhaust ALL [gold]Curse[/gold] and [gold]Status[/gold] cards from your Deck.\\nRefills itself when you enter a [gold]Rest Site[/gold] or gain a [gold]Curse[/gold]."
+  "LEAGUEANCIENTS-ANGELIC_TEAR.description": "Exhaust ALL [gold]Curse[/gold] and [gold]Status[/gold] cards from your Deck.\\nRefills itself when you enter a [gold]Rest Site[/gold] or gain a [gold]Curse[/gold].",
+  "LEAGUEANCIENTS-LIQUID_RAGE.title": "Liquid Rage",
+  "LEAGUEANCIENTS-LIQUID_RAGE.description": "Gain {VigorPower:diff()} [gold]Vigor[/gold].\\nRefills every time a Creature dies."
 }

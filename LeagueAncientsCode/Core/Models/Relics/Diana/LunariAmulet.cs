@@ -11,7 +11,7 @@ using MegaCrit.Sts2.Core.Models.RelicPools;
 
 namespace LeagueAncients.Core.Models.Relics;
 
-///
+/// Enchant cards with Luna
 [Pool(typeof(EventRelicPool))]
 public class LunariAmulet : LeagueAncientsRelicModel
 {

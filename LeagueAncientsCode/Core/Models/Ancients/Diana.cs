@@ -37,22 +37,24 @@ public class Diana : LeagueAncientsAncientModel
 
     private IEnumerable<EventOption> OptionPool1 =>
     [
-                //RelicOption<DaughterOfTheMoon>(),
-                //RelicOption<SisterOfTheMoon>(),
+                RelicOption<DaughterOfTheMoon>(),
+                RelicOption<SisterOfTheMoon>(),
                 RelicOption<MoonRocks>(),
     ];
 
     private IEnumerable<EventOption> OptionPool2 =>
     [
+                RelicOption<Aurora>(),
+                RelicOption<LeftHalfOfALocket>(), // TODO: This and Pale Cascade below give block, which is not in vein of the locket idea
                 RelicOption<PaleCascade>(),
-                //RelicOption<LunariAmulet>(),
+                RelicOption<LunariAmulet>(),
     ];
 
     private IEnumerable<EventOption> OptionPool3 =>
     [
                 RelicOption<MoonSilver>(),
-                //RelicOption<FullMoon>(),
-                //RelicOption<RedMoon>(),
+                RelicOption<FullMoon>(),
+                RelicOption<RedMoon>(),
     ];
 
     public override bool IsValidForAct(ActModel act)
